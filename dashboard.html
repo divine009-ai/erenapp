@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EREN Console</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+<div class="logo">
+<h1>EREN</h1>
+<span>Console</span>
+</div>
+
+<nav>
+<button class="nav-btn active" data-page="dashboard"><i class="fa-solid fa-house"></i> Dashboard</button>
+<button class="nav-btn" data-page="notifications"><i class="fa-solid fa-bell"></i> Notifications</button>
+<button class="nav-btn" data-page="updates"><i class="fa-solid fa-upload"></i> Updates</button>
+<button class="nav-btn" data-page="users"><i class="fa-solid fa-users"></i> Users</button>
+<button class="nav-btn" data-page="analytics"><i class="fa-solid fa-chart-line"></i> Analytics</button>
+<button class="nav-btn" data-page="logs"><i class="fa-solid fa-file-lines"></i> Logs</button>
+<button class="nav-btn" data-page="settings"><i class="fa-solid fa-gear"></i> Settings</button>
+</nav>
+</aside>
+
+<main class="main">
+
+<header>
+<div>
+<h2 id="pageTitle">Dashboard</h2>
+<p>Welcome back, Peter 👋</p>
+</div>
+
+<div class="status">
+<span class="dot"></span>
+Firebase Online
+</div>
+</header>
+
+<section id="content">
+
+<div id="dashboard" class="page active">
+<div class="cards">
+<div class="card"><span>Users Online</span><h1 id="onlineUsers">0</h1></div>
+<div class="card"><span>Current Version</span><h1 id="currentVersion">1.0.0</h1></div>
+<div class="card"><span>Maintenance</span><h1 id="maintenanceStatus">OFF</h1></div>
+</div>
+
+<div class="quick">
+<h3>Quick Actions</h3>
+<div class="quick-grid">
+<button id="publishBtn"><i class="fa-solid fa-upload"></i> Publish Update</button>
+<button id="notifyBtn"><i class="fa-solid fa-bell"></i> Send Notification</button>
+<button id="maintenanceBtn"><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance</button>
+</div>
+</div>
+</div>
+
+<div id="notifications" class="page">
+<h2>Notifications</h2>
+<input type="text" id="notificationTitle" placeholder="Notification Title">
+<textarea id="notificationMessage" rows="8" placeholder="Write your notification..."></textarea>
+<button id="sendNotification">Send Notification</button>
+</div>
+
+<div id="updates" class="page">
+<h2>Publish Update</h2>
+<input type="text" id="version" placeholder="Version e.g. 1.0.1">
+<textarea id="releaseNotes" rows="8" placeholder="Release Notes"></textarea>
+<input type="file" id="apkFile" accept=".apk">
+<label><input type="checkbox" id="forceUpdate"> Force Update</label>
+<button id="publishUpdate">Publish Update</button>
+</div>
+
+<div id="users" class="page">
+<h2>Users</h2>
+<p>User management will appear here after the Flutter app is connected.</p>
+</div>
+
+<div id="analytics" class="page">
+<h2>Analytics</h2>
+<div class="cards">
+<div class="card"><span>Firebase</span><h1>Connected</h1></div>
+<div class="card"><span>Website</span><h1>Online</h1></div>
+<div class="card"><span>Flutter App</span><h1>Waiting</h1></div>
+</div>
+</div>
+
+<div id="logs" class="page">
+<h2>Logs</h2>
+<textarea rows="15" readonly id="logsBox">System ready...
+Waiting for app logs...
+</textarea>
+</div>
+
+<div id="settings" class="page">
+<h2>Settings</h2>
+<button id="maintenanceToggle">Toggle Maintenance</button>
+<button id="clearLogs">Clear Logs</button>
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
