@@ -66,10 +66,47 @@ Firebase Online
 </div>
 
 <div id="notifications" class="page">
-<h2>Notifications</h2>
-<input type="text" id="notificationTitle" placeholder="Notification Title">
-<textarea id="notificationMessage" rows="8" placeholder="Write your notification..."></textarea>
-<button id="sendNotification">Send Notification</button>
+
+    <h2>Notifications</h2>
+
+    <div class="notification-box">
+
+        <input
+            type="text"
+            id="notificationTitle"
+            placeholder="Notification Title">
+
+        <textarea
+            id="notificationMessage"
+            rows="6"
+            placeholder="Write your notification..."></textarea>
+
+        <select id="notificationPriority">
+
+            <option value="normal">Normal</option>
+
+            <option value="important">Important</option>
+
+            <option value="critical">Critical</option>
+
+        </select>
+
+        <select id="notificationTarget">
+
+            <option value="beta">Beta</option>
+
+            <option value="general">General</option>
+
+        </select>
+
+        <button id="sendNotification">
+
+            Send Notification
+
+        </button>
+
+    </div>
+
 </div>
 
 <div id="updates" class="page">
@@ -87,12 +124,38 @@ Firebase Online
 </div>
 
 <div id="analytics" class="page">
-<h2>Analytics</h2>
-<div class="cards">
-<div class="card"><span>Firebase</span><h1>Connected</h1></div>
-<div class="card"><span>Website</span><h1>Online</h1></div>
-<div class="card"><span>Flutter App</span><h1>Waiting</h1></div>
-</div>
+
+    <h2>Analytics</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <span>Firebase</span>
+            <h1 id="firebaseStatus">🟢 Online</h1>
+        </div>
+
+        <div class="card">
+            <span>Flutter App</span>
+            <h1 id="appStatus">🔴 Offline</h1>
+        </div>
+
+        <div class="card">
+            <span>Version</span>
+            <h1 id="appVersion">--</h1>
+        </div>
+
+        <div class="card">
+            <span>Device</span>
+            <h1 id="deviceType">--</h1>
+        </div>
+
+        <div class="card">
+            <span>Build</span>
+            <h1 id="buildType">--</h1>
+        </div>
+
+    </div>
+
 </div>
 
 <div id="logs" class="page">
@@ -115,6 +178,46 @@ Waiting for app logs...
 </div>
 
 <script type="module" src="script.js"></script>
+<script type="module" src="analytics.js"></script>
+<script type="module" src="maintenance.js"></script>
+<script type="module" src="notifications.js"></script>
+<script type="module" src="updates.js"></script>
+<script type="module" src="logs.js"></script>
+<script type="module" src="modal.js"></script>s
+
+<!-- EREN MODAL -->
+
+<div id="erenModal" class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-icon" id="modalIcon">
+            ⚠
+        </div>
+
+        <h2 id="modalTitle">
+            Title
+        </h2>
+
+        <p id="modalMessage">
+            Message
+        </p>
+
+        <div class="modal-buttons">
+
+            <button id="modalCancel" class="cancel-btn">
+                Cancel
+            </button>
+
+            <button id="modalConfirm" class="confirm-btn">
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>

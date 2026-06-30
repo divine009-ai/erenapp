@@ -2,31 +2,39 @@ import { db } from "./firebase.js";
 
 import {
     doc,
-    getDoc,
-    updateDoc
+    updateDoc,
+    getDoc
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
-/* ===========================
-   Sidebar Navigation
-=========================== */
+/* ==========================
+   SIDEBAR NAVIGATION
+========================== */
 
 const buttons = document.querySelectorAll(".nav-btn");
 const pages = document.querySelectorAll(".page");
 const pageTitle = document.getElementById("pageTitle");
 
-buttons.forEach(button => {
+buttons.forEach((button) => {
 
     button.addEventListener("click", () => {
 
-        buttons.forEach(btn => btn.classList.remove("active"));
+        buttons.forEach((btn) =>
+            btn.classList.remove("active")
+        );
 
         button.classList.add("active");
 
-        pages.forEach(page => page.classList.remove("active"));
+        pages.forEach((page) =>
+            page.classList.remove("active")
+        );
 
-        const page = document.getElementById(button.dataset.page);
+        const selectedPage = document.getElementById(
+            button.dataset.page
+        );
 
-        if (page) page.classList.add("active");
+        if (selectedPage) {
+            selectedPage.classList.add("active");
+        }
 
         pageTitle.innerText = button.innerText.trim();
 
@@ -34,13 +42,19 @@ buttons.forEach(button => {
 
 });
 
-/* ===========================
-   Firebase Config Loader
-=========================== */
+/* ==========================
+   MAINTENANCE BUTTON
+========================== */
 
 const configRef = doc(db, "config", "app");
 
-async function loadConfig() {
+const maintenanceBtn =
+    document.getElementById("maintenanceBtn");
+
+const maintenanceStatus =
+    document.getElementById("maintenanceStatus");
+
+async function loadMaintenance() {
 
     try {
 
@@ -50,140 +64,54 @@ async function loadConfig() {
 
         const data = snap.data();
 
-        document.getElementById("currentVersion").innerText =
-            data.version;
+        updateMaintenanceUI(data.maintenance);
 
-        document.getElementById("maintenanceStatus").innerText =
-            data.maintenance ? "ON" : "OFF";
+    } catch (error) {
 
-    } catch (e) {
-
-        console.error(e);
+        console.error(error);
 
     }
 
 }
 
-loadConfig();
+function updateMaintenanceUI(isEnabled) {
 
-/* ===========================
-   Maintenance Button
-=========================== */
+    maintenanceStatus.innerText =
+        isEnabled ? "ON" : "OFF";
 
-const maintenanceBtn =
-document.getElementById("maintenanceBtn");
+    maintenanceBtn.innerText =
+        isEnabled
+            ? "Disable Maintenance"
+            : "Enable Maintenance";
 
-let maintenance = false;
+}
 
-maintenanceBtn.addEventListener("click", async () => {
+maintenanceBtn?.addEventListener("click", async () => {
 
-    maintenance = !maintenance;
+    try {
 
-    try{
+        const snap = await getDoc(configRef);
 
-        await updateDoc(configRef,{
+        if (!snap.exists()) return;
 
-            maintenance:maintenance
+        const current = snap.data().maintenance ?? false;
+
+        const next = !current;
+
+        await updateDoc(configRef, {
+
+            maintenance: next
 
         });
 
-        document.getElementById("maintenanceStatus")
-        .innerText = maintenance ? "ON" : "OFF";
+        updateMaintenanceUI(next);
 
-        maintenanceBtn.innerText =
-        maintenance ?
-        "Disable Maintenance" :
-        "Enable Maintenance";
+    } catch (error) {
 
-    }
-
-    catch(e){
-
-        console.error(e);
+        console.error(error);
 
     }
 
 });
 
-/* ===========================
-   Notification Button
-=========================== */
-
-const notifyBtn =
-document.getElementById("sendNotification");
-
-if(notifyBtn){
-
-notifyBtn.addEventListener("click",()=>{
-
-const title=
-document.getElementById("notificationTitle").value;
-
-const message=
-document.getElementById("notificationMessage").value;
-
-console.log(title);
-
-console.log(message);
-
-alert("Notification system will be connected next.");
-
-});
-
-}
-
-/* ===========================
-   Publish Update
-=========================== */
-
-const publishBtn=
-document.getElementById("publishUpdate");
-
-if(publishBtn){
-
-publishBtn.addEventListener("click",()=>{
-
-const version=
-document.getElementById("version").value;
-
-const notes=
-document.getElementById("releaseNotes").value;
-
-const apk=
-document.getElementById("apkFile").files[0];
-
-console.log(version);
-
-console.log(notes);
-
-console.log(apk);
-
-alert("APK upload comes next.");
-
-});
-
-}
-
-/* ===========================
-   Clear Logs
-=========================== */
-
-const clearLogs=
-document.getElementById("clearLogs");
-
-if(clearLogs){
-
-clearLogs.addEventListener("click",()=>{
-
-const logs=
-document.getElementById("logsBox");
-
-if(logs){
-
-logs.value="";
-
-}
-
-});
-
-}
+loadMaintenance();
