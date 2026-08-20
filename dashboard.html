@@ -1,197 +1,1109 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EREN Console</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="style.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EREN Console</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div class="container">
 
-<aside class="sidebar">
-<div class="logo">
-<h1>EREN</h1>
-<span>Console</span>
-</div>
+    <!-- ═══════════════════════════════════════
+         SIDEBAR
+    ═══════════════════════════════════════ -->
 
-<nav>
-<button class="nav-btn active" data-page="dashboard"><i class="fa-solid fa-house"></i> Dashboard</button>
-<button class="nav-btn" data-page="notifications"><i class="fa-solid fa-bell"></i> Notifications</button>
-<button class="nav-btn" data-page="updates"><i class="fa-solid fa-upload"></i> Updates</button>
-<button class="nav-btn" data-page="users"><i class="fa-solid fa-users"></i> Users</button>
-<button class="nav-btn" data-page="analytics"><i class="fa-solid fa-chart-line"></i> Analytics</button>
-<button class="nav-btn" data-page="logs"><i class="fa-solid fa-file-lines"></i> Logs</button>
-<button class="nav-btn" data-page="settings"><i class="fa-solid fa-gear"></i> Settings</button>
-</nav>
-</aside>
+    <aside class="sidebar">
 
-<main class="main">
-
-<header>
-<div>
-<h2 id="pageTitle">Dashboard</h2>
-<p>Welcome back, Peter 👋</p>
-</div>
-
-<div class="status">
-<span class="dot"></span>
-Firebase Online
-</div>
-</header>
-
-<section id="content">
-
-<div id="dashboard" class="page active">
-<div class="cards">
-<div class="card"><span>Users Online</span><h1 id="onlineUsers">0</h1></div>
-<div class="card"><span>Current Version</span><h1 id="currentVersion">1.0.0</h1></div>
-<div class="card"><span>Maintenance</span><h1 id="maintenanceStatus">OFF</h1></div>
-</div>
-
-<div class="quick">
-<h3>Quick Actions</h3>
-<div class="quick-grid">
-<button id="publishBtn"><i class="fa-solid fa-upload"></i> Publish Update</button>
-<button id="notifyBtn"><i class="fa-solid fa-bell"></i> Send Notification</button>
-<button id="maintenanceBtn"><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance</button>
-</div>
-</div>
-</div>
-
-<div id="notifications" class="page">
-
-    <h2>Notifications</h2>
-
-    <div class="notification-box">
-
-        <input
-            type="text"
-            id="notificationTitle"
-            placeholder="Notification Title">
-
-        <textarea
-            id="notificationMessage"
-            rows="6"
-            placeholder="Write your notification..."></textarea>
-
-        <select id="notificationPriority">
-
-            <option value="normal">Normal</option>
-
-            <option value="important">Important</option>
-
-            <option value="critical">Critical</option>
-
-        </select>
-
-        <select id="notificationTarget">
-
-            <option value="beta">Beta</option>
-
-            <option value="general">General</option>
-
-        </select>
-
-        <button id="sendNotification">
-
-            Send Notification
-
-        </button>
-
-    </div>
-
-</div>
-
-<div id="updates" class="page">
-<h2>Publish Update</h2>
-<input type="text" id="version" placeholder="Version e.g. 1.0.1">
-<textarea id="releaseNotes" rows="8" placeholder="Release Notes"></textarea>
-<input type="file" id="apkFile" accept=".apk">
-<label><input type="checkbox" id="forceUpdate"> Force Update</label>
-<button id="publishUpdate">Publish Update</button>
-</div>
-
-<div id="users" class="page">
-<h2>Users</h2>
-<p>User management will appear here after the Flutter app is connected.</p>
-</div>
-
-<div id="analytics" class="page">
-
-    <h2>Analytics</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <span>Firebase</span>
-            <h1 id="firebaseStatus">🟢 Online</h1>
+        <div class="logo">
+            <h1>EREN</h1>
+            <span>Control Center</span>
         </div>
 
-        <div class="card">
-            <span>Flutter App</span>
-            <h1 id="appStatus">🔴 Offline</h1>
+        <nav>
+
+            <button
+                class="nav-btn active"
+                data-page="dashboard"
+            >
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="notifications"
+            >
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="updates"
+            >
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Updates</span>
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="users"
+            >
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="analytics"
+            >
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Analytics</span>
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="logs"
+            >
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Logs</span>
+            </button>
+
+            <button
+                class="nav-btn"
+                data-page="settings"
+            >
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <!-- Sidebar footer -->
+
+        <div class="sidebar-footer">
+
+            <div class="system-mini-status">
+                <span class="dot"></span>
+
+                <div>
+                    <strong>System</strong>
+                    <small>Operational</small>
+                </div>
+            </div>
+
+            <div class="console-version">
+                EREN Console v2
+            </div>
+
         </div>
 
-        <div class="card">
-            <span>Version</span>
-            <h1 id="appVersion">--</h1>
-        </div>
+    </aside>
 
-        <div class="card">
-            <span>Device</span>
-            <h1 id="deviceType">--</h1>
-        </div>
 
-        <div class="card">
-            <span>Build</span>
-            <h1 id="buildType">--</h1>
-        </div>
+    <!-- ═══════════════════════════════════════
+         MAIN
+    ═══════════════════════════════════════ -->
 
-    </div>
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div class="header-left">
+
+                <div class="mobile-menu">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div>
+
+                    <h2 id="pageTitle">
+                        Dashboard
+                    </h2>
+
+                    <p>
+                        Welcome back, Peter 👋
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Firebase status -->
+
+            <div class="status">
+
+                <span class="dot"></span>
+
+                <div>
+                    <strong>Firebase</strong>
+                    <small>Online</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ═══════════════════════════════════════
+             CONTENT
+        ═══════════════════════════════════════ -->
+
+        <section id="content">
+
+
+            <!-- ═══════════════════════════════════
+                 DASHBOARD
+            ═══════════════════════════════════ -->
+
+            <div
+                id="dashboard"
+                class="page active"
+            >
+
+                <!-- PAGE INTRO -->
+
+                <div class="page-intro">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            SYSTEM OVERVIEW
+                        </span>
+
+                        <h1>
+                            EREN is watching.
+                        </h1>
+
+                        <p>
+                            Monitor the app, users, AI systems,
+                            updates and infrastructure from one place.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRIMARY STATS -->
+
+                <div class="cards dashboard-cards">
+
+
+                    <!-- REGISTERED USERS -->
+
+                    <div class="card stat-card">
+
+                        <div class="stat-top">
+
+                            <span>
+                                Registered Users
+                            </span>
+
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+
+                        </div>
+
+                        <h1 id="registeredUsers">
+                            0
+                        </h1>
+
+                        <p>
+                            Total accounts
+                        </p>
+
+                    </div>
+
+
+                    <!-- ONLINE USERS -->
+
+                    <div class="card stat-card">
+
+                        <div class="stat-top">
+
+                            <span>
+                                Users Online
+                            </span>
+
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-signal"></i>
+                            </div>
+
+                        </div>
+
+                        <h1 id="onlineUsers">
+                            0
+                        </h1>
+
+                        <p>
+                            Currently active
+                        </p>
+
+                    </div>
+
+
+                    <!-- VERSION -->
+
+                    <div class="card stat-card">
+
+                        <div class="stat-top">
+
+                            <span>
+                                Current Version
+                            </span>
+
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-code-branch"></i>
+                            </div>
+
+                        </div>
+
+                        <h1 id="currentVersion">
+                            1.0.0
+                        </h1>
+
+                        <p>
+                            Installed app version
+                        </p>
+
+                    </div>
+
+
+                    <!-- MAINTENANCE -->
+
+                    <div class="card stat-card">
+
+                        <div class="stat-top">
+
+                            <span>
+                                Maintenance
+                            </span>
+
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+
+                        </div>
+
+                        <h1 id="maintenanceStatus">
+                            OFF
+                        </h1>
+
+                        <p>
+                            System availability
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ═══════════════════════════════
+                     SYSTEM HEALTH
+                ═══════════════════════════════ -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            INFRASTRUCTURE
+                        </span>
+
+                        <h2>
+                            System Health
+                        </h2>
+                    </div>
+
+                    <span class="live-badge">
+                        <span class="dot"></span>
+                        LIVE
+                    </span>
+
+                </div>
+
+
+                <div class="health-grid">
+
+
+                    <!-- FIREBASE -->
+
+                    <div class="health-card">
+
+                        <div class="health-icon">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+
+                        <div class="health-info">
+
+                            <span>
+                                Firebase
+                            </span>
+
+                            <strong id="firebaseStatus">
+                                Online
+                            </strong>
+
+                        </div>
+
+                        <span class="health-state online">
+                            <span class="dot"></span>
+                        </span>
+
+                    </div>
+
+
+                    <!-- APP -->
+
+                    <div class="health-card">
+
+                        <div class="health-icon">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                        </div>
+
+                        <div class="health-info">
+
+                            <span>
+                                Flutter App
+                            </span>
+
+                            <strong id="appStatus">
+                                Offline
+                            </strong>
+
+                        </div>
+
+                        <span class="health-state">
+                            <span class="dot"></span>
+                        </span>
+
+                    </div>
+
+
+                    <!-- AI -->
+
+                    <div class="health-card">
+
+                        <div class="health-icon">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+
+                        <div class="health-info">
+
+                            <span>
+                                EREN AI
+                            </span>
+
+                            <strong id="aiStatus">
+                                Online
+                            </strong>
+
+                        </div>
+
+                        <span class="health-state online">
+                            <span class="dot"></span>
+                        </span>
+
+                    </div>
+
+
+                    <!-- NOTIFICATIONS -->
+
+                    <div class="health-card">
+
+                        <div class="health-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <div class="health-info">
+
+                            <span>
+                                Notifications
+                            </span>
+
+                            <strong id="notificationStatus">
+                                Online
+                            </strong>
+
+                        </div>
+
+                        <span class="health-state online">
+                            <span class="dot"></span>
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ═══════════════════════════════
+                     AI SERVERS
+                ═══════════════════════════════ -->
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            AI INFRASTRUCTURE
+                        </span>
+
+                        <h2>
+                            Server Network
+                        </h2>
+
+                    </div>
+
+                    <span>
+                        5 servers configured
+                    </span>
+
+                </div>
+
+
+                <div class="server-grid">
+
+
+                    <!-- SERVER 1 -->
+
+                    <div class="server-card">
+
+                        <div class="server-header">
+
+                            <div>
+                                <span class="server-name">
+                                    Server 01
+                                </span>
+
+                                <small>
+                                    Primary
+                                </small>
+                            </div>
+
+                            <span class="server-online">
+                                <span class="dot"></span>
+                                Online
+                            </span>
+
+                        </div>
+
+                        <div class="server-body">
+
+                            <div>
+                                <span>Provider</span>
+                                <strong id="server1Provider">
+                                    Gemini
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Status</span>
+                                <strong id="server1Status">
+                                    Healthy
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SERVER 2 -->
+
+                    <div class="server-card">
+
+                        <div class="server-header">
+
+                            <div>
+                                <span class="server-name">
+                                    Server 02
+                                </span>
+
+                                <small>
+                                    Backup
+                                </small>
+                            </div>
+
+                            <span class="server-online">
+                                <span class="dot"></span>
+                                Online
+                            </span>
+
+                        </div>
+
+                        <div class="server-body">
+
+                            <div>
+                                <span>Provider</span>
+                                <strong id="server2Provider">
+                                    Groq
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Status</span>
+                                <strong id="server2Status">
+                                    Healthy
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SERVER 3 -->
+
+                    <div class="server-card">
+
+                        <div class="server-header">
+
+                            <div>
+                                <span class="server-name">
+                                    Server 03
+                                </span>
+
+                                <small>
+                                    Backup
+                                </small>
+                            </div>
+
+                            <span class="server-online">
+                                <span class="dot"></span>
+                                Online
+                            </span>
+
+                        </div>
+
+                        <div class="server-body">
+
+                            <div>
+                                <span>Provider</span>
+
+                                <strong id="server3Provider">
+                                    Mistral
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Status</span>
+
+                                <strong id="server3Status">
+                                    Healthy
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SERVER 4 -->
+
+                    <div class="server-card">
+
+                        <div class="server-header">
+
+                            <div>
+                                <span class="server-name">
+                                    Server 04
+                                </span>
+
+                                <small>
+                                    Reserve
+                                </small>
+                            </div>
+
+                            <span class="server-online">
+                                <span class="dot"></span>
+                                Online
+                            </span>
+
+                        </div>
+
+                        <div class="server-body">
+
+                            <div>
+                                <span>Provider</span>
+
+                                <strong id="server4Provider">
+                                    Standby
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Status</span>
+
+                                <strong id="server4Status">
+                                    Ready
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SERVER 5 -->
+
+                    <div class="server-card">
+
+                        <div class="server-header">
+
+                            <div>
+                                <span class="server-name">
+                                    Server 05
+                                </span>
+
+                                <small>
+                                    Emergency
+                                </small>
+                            </div>
+
+                            <span class="server-online">
+                                <span class="dot"></span>
+                                Online
+                            </span>
+
+                        </div>
+
+                        <div class="server-body">
+
+                            <div>
+                                <span>Provider</span>
+
+                                <strong id="server5Provider">
+                                    Standby
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Status</span>
+
+                                <strong id="server5Status">
+                                    Ready
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ═══════════════════════════════
+                     QUICK ACTIONS
+                ═══════════════════════════════ -->
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            CONTROL
+                        </span>
+
+                        <h2>
+                            Quick Actions
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-grid">
+
+
+                    <button
+                        id="publishBtn"
+                        class="action-card"
+                    >
+
+                        <div class="action-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Publish Update
+                            </strong>
+
+                            <span>
+                                Release a new app version
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+
+                    <button
+                        id="notifyBtn"
+                        class="action-card"
+                    >
+
+                        <div class="action-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Send Notification
+                            </strong>
+
+                            <span>
+                                Notify EREN users
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+
+                    <button
+                        id="maintenanceBtn"
+                        class="action-card"
+                    >
+
+                        <div class="action-icon">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Maintenance
+                            </strong>
+
+                            <span>
+                                Control app availability
+                            </span>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ═══════════════════════════════════
+                 NOTIFICATIONS
+            ═══════════════════════════════════ -->
+
+            <div
+                id="notifications"
+                class="page"
+            >
+
+                <h2>
+                    Notifications
+                </h2>
+
+                <div class="notification-box">
+
+                    <input
+                        type="text"
+                        id="notificationTitle"
+                        placeholder="Notification Title"
+                    >
+
+                    <textarea
+                        id="notificationMessage"
+                        rows="6"
+                        placeholder="Write your notification..."
+                    ></textarea>
+
+                    <select id="notificationPriority">
+
+                        <option value="normal">
+                            Normal
+                        </option>
+
+                        <option value="important">
+                            Important
+                        </option>
+
+                        <option value="critical">
+                            Critical
+                        </option>
+
+                    </select>
+
+                    <select id="notificationTarget">
+
+                        <option value="beta">
+                            Beta
+                        </option>
+
+                        <option value="general">
+                            General
+                        </option>
+
+                    </select>
+
+                    <button id="sendNotification">
+                        Send Notification
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ═══════════════════════════════════
+                 UPDATES
+            ═══════════════════════════════════ -->
+
+            <div
+                id="updates"
+                class="page"
+            >
+
+                <h2>
+                    Publish Update
+                </h2>
+
+                <input
+                    type="text"
+                    id="version"
+                    placeholder="Version e.g. 1.0.1"
+                >
+
+                <textarea
+                    id="releaseNotes"
+                    rows="8"
+                    placeholder="Release Notes"
+                ></textarea>
+
+                <input
+                    type="file"
+                    id="apkFile"
+                    accept=".apk"
+                >
+
+                <label>
+                    <input
+                        type="checkbox"
+                        id="forceUpdate"
+                    >
+
+                    Force Update
+                </label>
+
+                <button id="publishUpdate">
+                    Publish Update
+                </button>
+
+            </div>
+
+
+            <!-- ═══════════════════════════════════
+                 USERS
+            ═══════════════════════════════════ -->
+
+            <div
+                id="users"
+                class="page"
+            >
+
+                <h2>
+                    Users
+                </h2>
+
+                <p>
+                    User management will appear here
+                    after the Flutter app is connected.
+                </p>
+
+            </div>
+
+
+            <!-- ═══════════════════════════════════
+                 ANALYTICS
+            ═══════════════════════════════════ -->
+
+            <div
+                id="analytics"
+                class="page"
+            >
+
+                <h2>
+                    Analytics
+                </h2>
+
+                <div class="cards">
+
+                    <div class="card">
+
+                        <span>
+                            Firebase
+                        </span>
+
+                        <h1 id="firebaseStatus">
+                            🟢 Online
+                        </h1>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <span>
+                            Flutter App
+                        </span>
+
+                        <h1 id="appStatus">
+                            🔴 Offline
+                        </h1>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <span>
+                            Version
+                        </span>
+
+                        <h1 id="appVersion">
+                            --
+                        </h1>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <span>
+                            Device
+                        </span>
+
+                        <h1 id="deviceType">
+                            --
+                        </h1>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <span>
+                            Build
+                        </span>
+
+                        <h1 id="buildType">
+                            --
+                        </h1>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ═══════════════════════════════════
+                 LOGS
+            ═══════════════════════════════════ -->
+
+            <div
+                id="logs"
+                class="page"
+            >
+
+                <h2>
+                    Logs
+                </h2>
+
+                <textarea
+                    rows="15"
+                    readonly
+                    id="logsBox"
+                >System ready...
+Waiting for app logs...</textarea>
+
+            </div>
+
+
+            <!-- ═══════════════════════════════════
+                 SETTINGS
+            ═══════════════════════════════════ -->
+
+            <div
+                id="settings"
+                class="page"
+            >
+
+                <h2>
+                    Settings
+                </h2>
+
+                <button id="maintenanceToggle">
+                    Toggle Maintenance
+                </button>
+
+                <button id="clearLogs">
+                    Clear Logs
+                </button>
+
+            </div>
+
+
+        </section>
+
+    </main>
 
 </div>
 
-<div id="logs" class="page">
-<h2>Logs</h2>
-<textarea rows="15" readonly id="logsBox">System ready...
-Waiting for app logs...
-</textarea>
-</div>
 
-<div id="settings" class="page">
-<h2>Settings</h2>
-<button id="maintenanceToggle">Toggle Maintenance</button>
-<button id="clearLogs">Clear Logs</button>
-</div>
+<!-- ═══════════════════════════════════════════
+     EREN MODAL
+════════════════════════════════════════════ -->
 
-</section>
-
-</main>
-
-</div>
-
-<script type="module" src="script.js"></script>
-<script type="module" src="analytics.js"></script>
-<script type="module" src="maintenance.js"></script>
-<script type="module" src="notifications.js"></script>
-<script type="module" src="updates.js"></script>
-<script type="module" src="logs.js"></script>
-<script type="module" src="modal.js"></script>s
-
-<!-- EREN MODAL -->
-
-<div id="erenModal" class="modal">
+<div
+    id="erenModal"
+    class="modal"
+>
 
     <div class="modal-box">
 
-        <div class="modal-icon" id="modalIcon">
+        <div
+            class="modal-icon"
+            id="modalIcon"
+        >
             ⚠
         </div>
 
@@ -205,11 +1117,17 @@ Waiting for app logs...
 
         <div class="modal-buttons">
 
-            <button id="modalCancel" class="cancel-btn">
+            <button
+                id="modalCancel"
+                class="cancel-btn"
+            >
                 Cancel
             </button>
 
-            <button id="modalConfirm" class="confirm-btn">
+            <button
+                id="modalConfirm"
+                class="confirm-btn"
+            >
                 Confirm
             </button>
 
@@ -218,6 +1136,19 @@ Waiting for app logs...
     </div>
 
 </div>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+
+<script type="module" src="script.js"></script>
+<script type="module" src="analytics.js"></script>
+<script type="module" src="maintenance.js"></script>
+<script type="module" src="notifications.js"></script>
+<script type="module" src="updates.js"></script>
+<script type="module" src="logs.js"></script>
+<script type="module" src="modal.js"></script>
 
 </body>
 </html>
